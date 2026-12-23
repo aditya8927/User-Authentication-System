@@ -1,8 +1,16 @@
 import axios from 'axios';
 
-// Base URL comes from Vite environment variable (defaults to local backend)
+const configuredApiUrl = import.meta.env.VITE_API_URL;
+const isLocalApiUrl = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(?:\/|$)/i.test(
+  configuredApiUrl || ''
+);
+const defaultApiUrl = import.meta.env.PROD
+  ? 'https://user-authentication-system-1nu5.onrender.com/api'
+  : 'http://localhost:5000/api';
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
+  import.meta.env.PROD && (!configuredApiUrl || isLocalApiUrl)
+    ? defaultApiUrl
+    : configuredApiUrl || defaultApiUrl
 ).replace(/\/$/, '');
 
 const api = axios.create({

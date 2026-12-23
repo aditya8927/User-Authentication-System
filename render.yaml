@@ -17,4 +17,4 @@ services:
       - key: JWT_EXPIRES_IN
         value: 1h
       - key: CLIENT_URL
-        value: https://user-authentication-system-jet.vercel.app
+        value: https://client-rose-tau-10.vercel.app
