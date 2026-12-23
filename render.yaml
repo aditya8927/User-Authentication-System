@@ -17,4 +17,4 @@ services:
       - key: JWT_EXPIRES_IN
         value: 1h
       - key: CLIENT_URL
-        value: https://client-pi-ten-47.vercel.app
+        value: https://user-authentication-system-jet.vercel.app
